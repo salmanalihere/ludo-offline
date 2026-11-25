@@ -77,7 +77,7 @@ import com.ludooffline.app.theme.*
             Spacer(Modifier.height(26.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                 Text("✈️  ", fontSize = 15.sp)
-                Text("100% Offline Gameplay", color = WarmIvory, fontWeight = FontWeight.SemiBold)
+                Text("Offline games • Ads need internet", color = WarmIvory, fontWeight = FontWeight.SemiBold)
             }
             Text("No accounts • Local multiplayer • No game server", color = WarmIvory.copy(alpha = 0.6f), fontSize = 12.5.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
