@@ -50,11 +50,11 @@ private fun snakePoint(headSq: Int, tailSq: Int, t: Float): Pair<Float, Float> {
     val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) { music.play(com.ludooffline.app.R.raw.music_game) }
     LaunchedEffect(state) { if (state.winner == null) onSave(SnakesEngine.toJson(state)) else onSave(null); if (!busy) display = state }
-    LaunchedEffect(state.winner) { if (state.winner != null) { sound.play("win"); sound.play("complete"); haptics.win(); music.duckForCelebration() } }
+    LaunchedEffect(state.winner) { if (state.winner != null) { sound.play("win"); sound.play("complete"); haptics.win(); music.duckForCelebration(); delay(1800); onGameCompleted {} } }
     if (state.winner != null) {
         WinnerScreen(state.playerNames[state.winner!!], playerColor(state.winner!!),
-            onPlayAgain = { onGameCompleted { state = SnakesEngine.newGame(state.playerNames); display = state; diceShown = null } },
-            onHome = { onSave(null); onGameCompleted(onExit) })
+            onPlayAgain = { state = SnakesEngine.newGame(state.playerNames); display = state; diceShown = null },
+            onHome = { onSave(null); onExit() })
         return
     }
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(WarmIvory, Color(0xFFEFE9D8))))
