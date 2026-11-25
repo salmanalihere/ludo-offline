@@ -5,6 +5,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import androidx.lifecycle.lifecycleScope
 import com.ludooffline.app.audio.*
+import com.ludooffline.app.ads.AdsManager
 import com.ludooffline.app.data.Stores
 import com.ludooffline.app.ludo.*
 import com.ludooffline.app.model.*
@@ -26,9 +27,11 @@ class MainActivity : ComponentActivity() {
     private lateinit var music: MusicManager
     private lateinit var haptics: Haptics
     private lateinit var stores: Stores
+    private lateinit var adsManager: AdsManager
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         stores = Stores(this)
+        adsManager = AdsManager(this)
         sound = SoundManager(this); music = MusicManager(this); haptics = Haptics(this)
         setContent {
             LudoOfflineTheme {
@@ -63,10 +66,12 @@ class MainActivity : ComponentActivity() {
                             screen = if (sc.game == GameType.LUDO) Screen.PlayLudo(names, null) else Screen.PlaySnakes(names, null) })
                     is Screen.PlayLudo -> LudoScreen(sc.names, sc.restored, sound, music, haptics,
                         onSave = { j -> lifecycleScope.launch { stores.saveGame(j) } },
-                        onExit = { music.play(R.raw.music_home); screen = Screen.Home })
+                        onExit = { music.play(R.raw.music_home); screen = Screen.Home },
+                        onGameCompleted = { continueAction -> adsManager.runAfterCompletedGame(continueAction) })
                     is Screen.PlaySnakes -> SnakesScreen(sc.names, sc.restored, sound, music, haptics,
                         onSave = { j -> lifecycleScope.launch { stores.saveGame(j) } },
-                        onExit = { music.play(R.raw.music_home); screen = Screen.Home })
+                        onExit = { music.play(R.raw.music_home); screen = Screen.Home },
+                        onGameCompleted = { continueAction -> adsManager.runAfterCompletedGame(continueAction) })
                 }
             }
         }
