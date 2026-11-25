@@ -38,7 +38,7 @@ private fun snakePoint(headSq: Int, tailSq: Int, t: Float): Pair<Float, Float> {
 }
 
 @Composable fun SnakesScreen(names: List<String>, restored: SnakesState?, sound: SoundManager, music: MusicManager, haptics: Haptics,
-    onSave: (String?) -> Unit, onExit: () -> Unit) {
+    onSave: (String?) -> Unit, onExit: () -> Unit, onGameCompleted: ((() -> Unit) -> Unit)) {
     var state by remember { mutableStateOf(restored ?: SnakesEngine.newGame(names)) }
     var display by remember { mutableStateOf(state) }
     var rolling by remember { mutableStateOf(false) }
@@ -53,8 +53,8 @@ private fun snakePoint(headSq: Int, tailSq: Int, t: Float): Pair<Float, Float> {
     LaunchedEffect(state.winner) { if (state.winner != null) { sound.play("win"); sound.play("complete"); haptics.win(); music.duckForCelebration() } }
     if (state.winner != null) {
         WinnerScreen(state.playerNames[state.winner!!], playerColor(state.winner!!),
-            onPlayAgain = { state = SnakesEngine.newGame(state.playerNames); display = state; diceShown = null },
-            onHome = { onSave(null); onExit() })
+            onPlayAgain = { onGameCompleted { state = SnakesEngine.newGame(state.playerNames); display = state; diceShown = null } },
+            onHome = { onSave(null); onGameCompleted(onExit) })
         return
     }
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(WarmIvory, Color(0xFFEFE9D8))))

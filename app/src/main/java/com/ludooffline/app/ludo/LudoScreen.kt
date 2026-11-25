@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 @Composable fun LudoScreen(names: List<String>, restored: LudoState?, sound: SoundManager, music: MusicManager, haptics: Haptics,
-    onSave: (String?) -> Unit, onExit: () -> Unit) {
+    onSave: (String?) -> Unit, onExit: () -> Unit, onGameCompleted: ((() -> Unit) -> Unit)) {
     var state by remember { mutableStateOf(restored ?: LudoEngine.newGame(names)) }
     var rolling by remember { mutableStateOf(false) }
     var diceShown by remember { mutableStateOf<Int?>(null) }
@@ -51,8 +51,8 @@ import kotlin.random.Random
 
     if (state.winner != null) {
         WinnerScreen(state.playerNames[state.winner!!], playerColor(state.winner!!),
-            onPlayAgain = { state = LudoEngine.newGame(state.playerNames); diceShown = null },
-            onHome = { onSave(null); onExit() })
+            onPlayAgain = { onGameCompleted { state = LudoEngine.newGame(state.playerNames); diceShown = null } },
+            onHome = { onSave(null); onGameCompleted(onExit) })
         return
     }
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(WarmIvory, Color(0xFFEFE9D8))))
