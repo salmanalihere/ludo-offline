@@ -17,6 +17,7 @@ permission, no accounts, no backend, no ads.
   token animation, highlighted movable tokens
 - **Snakes & Ladders**: 100 squares, 9 ladders, 10 snakes, exact roll for square 100
   (overshoot = stay), six = extra turn, staged land-then-slide/climb animation
+- AdMob monetization: adaptive banner on the home screen only; frequency-capped interstitials at completed-game transitions (debug builds use Google's test ad units)
 - 15 original synthesized sound effects (SoundPool) + 2 original looping music tracks
   (MediaPlayer), all generated for this app and bundled in `res/raw` — see
   `docs/AUDIO.md`. Audio focus respected; music ducks during victory
