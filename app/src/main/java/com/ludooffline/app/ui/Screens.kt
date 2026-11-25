@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ludooffline.app.ads.HomeBannerAd
 import com.ludooffline.app.model.*
 import com.ludooffline.app.theme.*
 
@@ -38,7 +39,8 @@ import com.ludooffline.app.theme.*
             val dots = listOf(0.12f to 0.12f, 0.30f to 0.05f, 0.65f to 0.16f, 0.18f to 0.62f, 0.45f to 0.88f, 0.75f to 0.45f)
             dots.forEach { (fx, fy) -> drawCircle(SoftGold.copy(alpha = 0.20f), 7f, androidx.compose.ui.geometry.Offset(size.width * fx, size.height * fy)) }
         }
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp)) {
+        Column(Modifier.fillMaxSize()) {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(22.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Surface(shape = androidx.compose.foundation.shape.CircleShape, color = Color.White.copy(alpha = 0.14f)) {
                     IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings", tint = WarmIvory) }
@@ -77,7 +79,9 @@ import com.ludooffline.app.theme.*
                 Text("✈️  ", fontSize = 15.sp)
                 Text("100% Offline Gameplay", color = WarmIvory, fontWeight = FontWeight.SemiBold)
             }
-            Text("No accounts • No ads • No internet", color = WarmIvory.copy(alpha = 0.6f), fontSize = 12.5.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            Text("No accounts • Local multiplayer • No game server", color = WarmIvory.copy(alpha = 0.6f), fontSize = 12.5.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            }
+            HomeBannerAd(Modifier.fillMaxWidth())
         }
     }
 }
