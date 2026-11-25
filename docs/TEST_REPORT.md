@@ -38,3 +38,12 @@
   rememberInfiniteTransition found in review and fixed (transitions hoisted).
 - Gradle compile attempted again for v1.1.0: same VM daemon failure as v1.0.0 —
   Compose UI sources remain NOT compile-verified; no APK/AAB claimed.
+
+
+## AdMob integration (feature/admob-integration)
+- Google Mobile Ads SDK dependency: `play-services-ads:25.5.0`.
+- App ID registered in manifest; network permissions added for ad delivery.
+- Home screen uses an anchored adaptive banner; game screens do not display banners.
+- Interstitial is offered only after the user chooses Home or Play Again from a winner screen, no more often than every 3 completed games and with a 5-minute minimum cooldown. If an ad is unavailable, navigation continues immediately.
+- Debug builds use Google's official test banner and interstitial unit IDs. Release builds use the real banner unit; the real interstitial unit is intentionally blank until it is created in AdMob and added to `AdConfig.LIVE_INTERSTITIAL_AD_UNIT_ID`.
+- Still required: local Gradle build, emulator validation, create the AdMob interstitial unit, and review consent/privacy configuration before release.
