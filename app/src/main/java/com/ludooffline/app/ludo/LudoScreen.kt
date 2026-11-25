@@ -47,12 +47,12 @@ import kotlin.random.Random
 
     LaunchedEffect(Unit) { music.play(com.ludooffline.app.R.raw.music_game) }
     LaunchedEffect(state) { if (state.winner == null) onSave(LudoEngine.toJson(state)) else onSave(null) }
-    LaunchedEffect(state.winner) { if (state.winner != null) { sound.play("win"); sound.play("complete"); haptics.win(); music.duckForCelebration() } }
+    LaunchedEffect(state.winner) { if (state.winner != null) { sound.play("win"); sound.play("complete"); haptics.win(); music.duckForCelebration(); delay(1800); onGameCompleted {} } }
 
     if (state.winner != null) {
         WinnerScreen(state.playerNames[state.winner!!], playerColor(state.winner!!),
-            onPlayAgain = { onGameCompleted { state = LudoEngine.newGame(state.playerNames); diceShown = null } },
-            onHome = { onSave(null); onGameCompleted(onExit) })
+            onPlayAgain = { state = LudoEngine.newGame(state.playerNames); diceShown = null },
+            onHome = { onSave(null); onExit() })
         return
     }
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(WarmIvory, Color(0xFFEFE9D8))))
