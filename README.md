@@ -1,11 +1,10 @@
 # Ludo Offline
 
 Premium native Android app with two classic pass-and-play board games — **Ludo** and
-**Snakes & Ladders** — for 2, 3 or 4 friends on one phone. **100% offline**: no internet
-permission, no accounts, no backend, no ads.
+**Snakes & Ladders** — for 2, 3 or 4 friends on one phone. **Offline gameplay**: game rules and saves run locally; optional AdMob ads require internet. No account or game backend is required.
 
 - Kotlin + Jetpack Compose, custom Canvas boards, minSdk 26, targetSdk 36
-- Application ID: `com.ludooffline.app` • Version 1.1.0 (code 2)
+- Application ID: `com.ludooffline.app` • Version 1.1.1 (code 3)
 
 ## Features
 - Home screen in the brief's palette (Deep Green #183C3A, Warm Ivory #F5F3EC, Soft Gold
